@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hafshoh Private Learning - Bimbingan Belajar Islami</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&amp;family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#41B3D9',
+            'primary-dark': '#2A9BC1',
+            'primary-light': '#E8F6FA',
+            'text-dark': '#1a1a2e',
+            'text-gray': '#4a4a68'
+          },
+          fontFamily: {
+            'montserrat': ['Montserrat', 'sans-serif'],
+            'merriweather': ['Merriweather', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .gradient-hero {
+      background: linear-gradient(135deg, #ffffff 0%, #E8F6FA 50%, #d1eef7 100%);
+    }
+    .pattern-islamic {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2341B3D9' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(65, 179, 217, 0.15);
+    }
+    .fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #41B3D9;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-montserrat bg-white text-text-dark">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center h-16 md:h-20"><!-- Logo -->
+      <div class="flex items-center space-x-3"><img src="https://iili.io/B2wCnBS.md.png" alt="Hafshoh Logo" class="w-10 h-10 md:w-12 md:h-12 object-contain" loading="lazy" onerror="this.style.display='none'">
+       <div>
+        <h1 class="font-bold text-sm md:text-lg text-text-dark leading-tight">Hafshoh</h1>
+        <p class="text-xs text-primary font-medium">Private Learning</p>
+       </div>
+      </div><!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center space-x-8"><a href="#beranda" class="nav-link text-text-gray hover:text-primary font-medium transition-colors">Beranda</a> <a href="#tentang" class="nav-link text-text-gray hover:text-primary font-medium transition-colors">Tentang</a> <a href="#program" class="nav-link text-text-gray hover:text-primary font-medium transition-colors">Program</a> <a href="#fasilitas" class="nav-link text-text-gray hover:text-primary font-medium transition-colors">Fasilitas</a> <a href="#galeri" class="nav-link text-text-gray hover:text-primary font-medium transition-colors">Galeri</a> <a href="#kontak" class="nav-link text-text-gray hover:text-primary font-medium transition-colors">Kontak</a> <a href="https://s.id/daftarhafshoh" target="_blank" rel="noopener noreferrer" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50"> Daftar Sekarang </a>
+      </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"> <i data-lucide="menu" class="w-6 h-6 text-text-dark"></i> </button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t">
+     <div class="px-4 py-4 space-y-3"><a href="#beranda" class="block py-2 text-text-gray hover:text-primary font-medium">Beranda</a> <a href="#tentang" class="block py-2 text-text-gray hover:text-primary font-medium">Tentang</a> <a href="#program" class="block py-2 text-text-gray hover:text-primary font-medium">Program</a> <a href="#fasilitas" class="block py-2 text-text-gray hover:text-primary font-medium">Fasilitas</a> <a href="#galeri" class="block py-2 text-text-gray hover:text-primary font-medium">Galeri</a> <a href="#kontak" class="block py-2 text-text-gray hover:text-primary font-medium">Kontak</a> <a href="https://s.id/daftarhafshoh" target="_blank" rel="noopener noreferrer" class="block bg-primary text-white text-center py-3 rounded-full font-semibold mt-4"> Daftar Sekarang </a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="beranda" class="gradient-hero pattern-islamic pt-24 md:pt-32 pb-16 md:pb-24 min-h-screen flex items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+       <div class="inline-flex items-center bg-white rounded-full px-4 py-2 shadow-md mb-6"><span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span> <span class="text-sm font-medium text-text-gray">Pendaftaran Dibuka!</span>
+       </div>
+       <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-bold text-text-dark leading-tight mb-6"><span id="hero-title-text">Hafshoh</span><br><span class="text-primary">Private Learning</span></h1>
+       <p id="hero-subtitle" class="font-merriweather text-lg md:text-xl text-text-gray leading-relaxed mb-8">Bimbingan Belajar Islami dengan fleksibilitas tinggi. Pilih mata pelajaran, jadwal, dan tutor sesuai kebutuhan Anda.</p>
+       <div class="flex flex-col sm:flex-row gap-4"><a href="https://s.id/daftarhafshoh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1"> <i data-lucide="user-plus" class="w-5 h-5 mr-2"></i> Daftar Sekarang </a> <a href="https://wa.me/6285155445138" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-white hover:bg-gray-50 text-primary border-2 border-primary px-8 py-4 rounded-full font-semibold text-lg transition-all"> <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i> Hubungi Kami </a>
+       </div><!-- Stats -->
+       <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-gray-200">
+        <div class="text-center">
+         <p id="students-count" class="text-3xl md:text-4xl font-bold text-primary">300+</p>
+         <p class="text-sm text-text-gray font-medium mt-1">Siswa</p>
+        </div>
+        <div class="text-center">
+         <p id="tutors-count" class="text-3xl md:text-4xl font-bold text-primary">50+</p>
+         <p class="text-sm text-text-gray font-medium mt-1">Tutor</p>
+        </div>
+        <div class="text-center">
+         <p class="text-3xl md:text-4xl font-bold text-primary">2021</p>
+         <p class="text-sm text-text-gray font-medium mt-1">Berdiri</p>
+        </div>
+       </div>
+      </div><!-- Hero Image/Illustration -->
+      <div class="relative fade-in" style="animation-delay: 0.2s;">
+       <div class="bg-white rounded-3xl shadow-2xl p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-primary/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+        <div class="relative z-10"><img src="https://iili.io/B2gwPI4.md.jpg" alt="Belajar Berkualitas" class="w-full h-48 object-cover rounded-2xl mb-6 shadow-md" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+         <div class="text-center mb-6">
+          <h3 class="font-bold text-xl text-text-dark mb-2">Belajar Berkualitas</h3>
+          <p class="font-merriweather text-text-gray">Dengan Nilai-Nilai Islami</p>
+         </div><!-- Features Grid -->
+         <div class="grid grid-cols-2 gap-4">
+          <div class="bg-primary-light rounded-xl p-4 text-center"><i data-lucide="clock" class="w-8 h-8 text-primary mx-auto mb-2"></i>
+           <p class="text-sm font-semibold text-text-dark">Jadwal Fleksibel</p>
+          </div>
+          <div class="bg-primary-light rounded-xl p-4 text-center"><i data-lucide="home" class="w-8 h-8 text-primary mx-auto mb-2"></i>
+           <p class="text-sm font-semibold text-text-dark">Belajar di Rumah</p>
+          </div>
+          <div class="bg-primary-light rounded-xl p-4 text-center"><i data-lucide="users" class="w-8 h-8 text-primary mx-auto mb-2"></i>
+           <p class="text-sm font-semibold text-text-dark">Tutor Berkualitas</p>
+          </div>
+          <div class="bg-primary-light rounded-xl p-4 text-center"><i data-lucide="wallet" class="w-8 h-8 text-primary mx-auto mb-2"></i>
+           <p class="text-sm font-semibold text-text-dark">Biaya Terjangkau</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="tentang" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block bg-primary-light text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">Tentang Kami</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-4">Mengenal Hafshoh Private Learning</h2>
+      <p class="font-merriweather text-text-gray max-w-2xl mx-auto">Bimbingan belajar yang menjunjung nilai Islam dengan fleksibilitas tinggi</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+       <div class="bg-gradient-to-br from-primary-light to-white rounded-3xl p-8 relative overflow-hidden">
+        <div class="absolute -bottom-8 -right-8 w-40 h-40 bg-primary/10 rounded-full"></div>
+        <div class="relative z-10">
+         <div class="flex items-start space-x-4 mb-6">
+          <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center flex-shrink-0"><i data-lucide="award" class="w-7 h-7 text-white"></i>
+          </div>
+          <div>
+           <h3 class="font-bold text-xl text-text-dark mb-2">Berdiri Sejak 2021</h3>
+           <p class="font-merriweather text-text-gray">Dipercaya oleh ratusan keluarga di Tasikmalaya</p>
+          </div>
+         </div>
+         <div class="space-y-4">
+          <div class="flex items-center space-x-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0"></i> <span class="text-text-gray">Nilai-nilai Islam terintegrasi</span>
+          </div>
+          <div class="flex items-center space-x-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0"></i> <span class="text-text-gray">Tutor lulusan PTN ternama</span>
+          </div>
+          <div class="flex items-center space-x-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0"></i> <span class="text-text-gray">Fleksibilitas jadwal &amp; lokasi</span>
+          </div>
+          <div class="flex items-center space-x-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0"></i> <span class="text-text-gray">Biaya terjangkau</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <h3 class="text-2xl font-bold text-text-dark mb-6">Sejarah Singkat</h3>
+       <p class="font-merriweather text-text-gray leading-relaxed mb-6">Hafshoh Private Learning berdiri pada tahun 2021. Sebagai penyedia jasa bimbingan belajar yang menjunjung nilai Islam, Hafshoh memprioritaskan kebutuhan siswa dan orang tua. Di Hafshoh, fleksibilitas menjadi hal yang sangat penting.</p>
+       <p class="font-merriweather text-text-gray leading-relaxed mb-6">Siswa atau orang tua dapat memilih mata pelajaran, jadwal belajar dan tutor sesuai kebutuhan dengan biaya yang terjangkau. Siswa juga dapat belajar di rumah atau di salah satu pusat pembelajaran kami yang dilengkapi dengan fasilitas belajar yang nyaman.</p>
+       <p class="font-merriweather text-text-gray leading-relaxed">Kami berkomitmen terhadap nilai-nilai Islam dan keunggulan akademis. Tutor-tutor kami berkualitas dan terampil dalam bidangnya, sehingga siswa mendapatkan dukungan pendidikan yang luar biasa sambil memegang teguh prinsip-prinsip Islam.</p>
+       <div class="mt-8 p-6 bg-primary-light rounded-2xl border-l-4 border-primary">
+        <p class="font-merriweather text-text-dark italic">"Bersama Hafshoh, mencapai prestasi dengan nilai islami."</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Programs Section -->
+   <section id="program" class="py-16 md:py-24 bg-gray-50 pattern-islamic">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block bg-primary-light text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">Program Kami</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-4">Program Bimbingan Belajar</h2>
+      <p class="font-merriweather text-text-gray max-w-2xl mx-auto">Berbagai jenjang dan mata pelajaran tersedia untuk mendukung kebutuhan belajar Anda</p>
+     </div><!-- Jenjang Cards -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover text-center overflow-hidden"><img src="https://iili.io/B2gwPI4.md.jpg" alt="PAUD/TK" class="w-full h-32 object-cover rounded-lg mb-4" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-lg text-text-dark mb-2">PAUD/TK</h3>
+       <p class="font-merriweather text-sm text-text-gray">Calistung &amp; Dasar Belajar</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover text-center overflow-hidden"><img src="https://iili.io/B2gsXvR.md.jpg" alt="SD/MI" class="w-full h-32 object-cover rounded-lg mb-4" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-lg text-text-dark mb-2">SD/MI</h3>
+       <p class="font-merriweather text-sm text-text-gray">Sekolah Dasar</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover text-center overflow-hidden"><img src="https://iili.io/B2giYsn.md.jpg" alt="SMP/MTs" class="w-full h-32 object-cover rounded-lg mb-4" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-lg text-text-dark mb-2">SMP/MTs</h3>
+       <p class="font-merriweather text-sm text-text-gray">Sekolah Menengah Pertama</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg card-hover text-center overflow-hidden"><img src="https://iili.io/B2gPR6b.md.jpg" alt="SMA/MA/SMK" class="w-full h-32 object-cover rounded-lg mb-4" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-lg text-text-dark mb-2">SMA/MA/SMK</h3>
+       <p class="font-merriweather text-sm text-text-gray">Sekolah Menengah Atas</p>
+      </div>
+     </div><!-- Mata Pelajaran -->
+     <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl">
+      <h3 class="text-2xl font-bold text-text-dark text-center mb-8">Mata Pelajaran Tersedia</h3>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="calculator" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Matematika</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="atom" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Fisika</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="flask-conical" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Kimia</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="leaf" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Biologi</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="languages" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Bahasa Inggris</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="book-open" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Bahasa Indonesia</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="moon" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Bahasa Arab</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="mountain" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Bahasa Sunda</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="globe" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">IPAS</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="pencil" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Calistung</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-primary-light rounded-xl p-4"><i data-lucide="book-heart" class="w-6 h-6 text-primary"></i> <span class="font-medium text-text-dark">Tahsin Tahfidz</span>
+       </div>
+       <div class="flex items-center space-x-3 bg-gradient-to-r from-primary to-primary-dark rounded-xl p-4"><i data-lucide="target" class="w-6 h-6 text-white"></i> <span class="font-medium text-white">UTBK &amp; TKA</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Facilities Section -->
+   <section id="fasilitas" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block bg-primary-light text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">Fasilitas</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-4">Fasilitas yang Didapat</h2>
+      <p class="font-merriweather text-text-gray max-w-2xl mx-auto">Kami menyediakan fasilitas terbaik untuk mendukung proses belajar Anda</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="bg-gradient-to-br from-primary-light to-white rounded-3xl p-8 text-center card-hover border border-primary/10 overflow-hidden"><img src="https://iili.io/B26Ktyl.md.jpg" alt="Kelas ber-AC" class="w-full h-32 object-cover rounded-2xl mb-6" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-xl text-text-dark mb-3">Kelas ber-AC</h3>
+       <p class="font-merriweather text-text-gray">Ruang belajar nyaman dengan pendingin ruangan</p>
+      </div>
+      <div class="bg-gradient-to-br from-primary-light to-white rounded-3xl p-8 text-center card-hover border border-primary/10 overflow-hidden"><img src="https://iili.io/B26YHMb.md.jpg" alt="Free Snack" class="w-full h-32 object-cover rounded-2xl mb-6" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-xl text-text-dark mb-3">Free Snack</h3>
+       <p class="font-merriweather text-text-gray">Camilan gratis untuk energi belajar</p>
+      </div>
+      <div class="bg-gradient-to-br from-primary-light to-white rounded-3xl p-8 text-center card-hover border border-primary/10 overflow-hidden"><img src="https://iili.io/B24lZnn.md.jpg" alt="Konsultasi Tutor" class="w-full h-32 object-cover rounded-2xl mb-6" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-xl text-text-dark mb-3">Konsultasi Tutor</h3>
+       <p class="font-merriweather text-text-gray">Diskusi langsung dengan tutor ahli</p>
+      </div>
+      <div class="bg-gradient-to-br from-primary-light to-white rounded-3xl p-8 text-center card-hover border border-primary/10 overflow-hidden"><img src="https://iili.io/B26pRoJ.md.jpg" alt="Hafshoh Kit" class="w-full h-32 object-cover rounded-2xl mb-6" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+       <h3 class="font-bold text-xl text-text-dark mb-3">Hafshoh Kit</h3>
+       <p class="font-merriweather text-text-gray">Buku tulis, pulpen, pensil, penghapus &amp; merchandise</p>
+      </div>
+     </div><!-- Additional Facility Info -->
+     <div class="mt-12 bg-gradient-to-r from-primary to-primary-dark rounded-3xl p-8 md:p-12 text-white">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+       <div>
+        <h3 class="text-2xl md:text-3xl font-bold mb-4">Hafshoh Kit Lengkap!</h3>
+        <p class="font-merriweather opacity-90 mb-6">Setiap siswa mendapatkan paket lengkap untuk mendukung aktivitas belajar, termasuk laporan belajar siswa yang rutin diberikan kepada orang tua.</p>
+        <ul class="space-y-3">
+         <li class="flex items-center space-x-3"><i data-lucide="check" class="w-5 h-5"></i> <span>Buku tulis eksklusif</span></li>
+         <li class="flex items-center space-x-3"><i data-lucide="check" class="w-5 h-5"></i> <span>Pulpen &amp; pensil berkualitas</span></li>
+         <li class="flex items-center space-x-3"><i data-lucide="check" class="w-5 h-5"></i> <span>Laporan belajar siswa</span></li>
+         <li class="flex items-center space-x-3"><i data-lucide="check" class="w-5 h-5"></i> <span>Merchandise Hafshoh</span></li>
+        </ul>
+       </div>
+       <div class="flex justify-center">
+        <div class="bg-white/20 backdrop-blur rounded-3xl p-8 text-center"><i data-lucide="package" class="w-24 h-24 mx-auto mb-4"></i>
+         <p class="font-bold text-xl">Gratis untuk Siswa Baru!</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Gallery Section -->
+   <section id="galeri" class="py-16 md:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block bg-primary-light text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">Galeri</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-4">Kegiatan &amp; Fasilitas</h2>
+      <p class="font-merriweather text-text-gray max-w-2xl mx-auto">Dokumentasi kegiatan belajar mengajar dan fasilitas kami</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6"><!-- Private di Rumah -->
+      <div class="aspect-square bg-gradient-to-br from-primary-light to-white rounded-2xl overflow-hidden relative group card-hover"><img src="https://iili.io/B2gwPI4.md.jpg" alt="Private di Rumah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+      </div>
+      <div class="aspect-square bg-gradient-to-br from-blue-100 to-white rounded-2xl overflow-hidden relative group card-hover"><img src="https://iili.io/B2gAm5g.md.jpg" alt="Private di Rumah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+      </div>
+      <div class="aspect-square bg-gradient-to-br from-green-100 to-white rounded-2xl overflow-hidden relative group card-hover"><img src="https://iili.io/B2ixUJ9.jpg" alt="Private di Rumah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+      </div><!-- Private di Bimbel -->
+      <div class="aspect-square bg-gradient-to-br from-purple-100 to-white rounded-2xl overflow-hidden relative group card-hover"><img src="https://iili.io/B2gsXvR.md.jpg" alt="Private di Bimbel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+      </div>
+      <div class="aspect-square bg-gradient-to-br from-orange-100 to-white rounded-2xl overflow-hidden relative group card-hover"><img src="https://iili.io/B2giYsn.md.jpg" alt="Private di Bimbel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+      </div>
+      <div class="aspect-square bg-gradient-to-br from-pink-100 to-white rounded-2xl overflow-hidden relative group card-hover"><img src="https://iili.io/B2gPR6b.md.jpg" alt="Private di Bimbel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb';">
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="kontak" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block bg-primary-light text-primary px-4 py-2 rounded-full text-sm font-semibold mb-4">Kontak</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-text-dark mb-4">Hubungi Kami</h2>
+      <p class="font-merriweather text-text-gray max-w-2xl mx-auto">Kami siap membantu Anda dengan pertanyaan seputar program bimbingan belajar</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Info -->
+      <div class="space-y-6">
+       <div class="bg-gray-50 rounded-2xl p-6 flex items-start space-x-4 card-hover">
+        <div class="w-14 h-14 bg-primary rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-7 h-7 text-white"></i>
+        </div>
+        <div>
+         <h3 class="font-bold text-lg text-text-dark mb-2">Alamat</h3>
+         <p class="font-merriweather text-text-gray">Jl. Cilembang No.68, RT.03/RW.14, Cilembang, Kec. Cihideung, Kab. Tasikmalaya, Jawa Barat 46123, Indonesia</p><a href="https://maps.app.goo.gl/vBjYkd72jXvFQG3T8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-primary hover:text-primary-dark font-medium mt-2"> <span>Lihat di Maps</span> <i data-lucide="external-link" class="w-4 h-4 ml-1"></i> </a>
+        </div>
+       </div>
+       <div class="bg-gray-50 rounded-2xl p-6 flex items-start space-x-4 card-hover">
+        <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+        </div>
+        <div>
+         <h3 class="font-bold text-lg text-text-dark mb-2">WhatsApp Admin</h3>
+         <p class="font-merriweather text-text-gray mb-2">085155445138</p><a href="https://wa.me/6285155445138" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-green-500 hover:text-green-600 font-medium"> <span>Chat Sekarang</span> <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i> </a>
+        </div>
+       </div>
+       <div class="bg-gray-50 rounded-2xl p-6 flex items-start space-x-4 card-hover">
+        <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="w-7 h-7 text-white"></i>
+        </div>
+        <div>
+         <h3 class="font-bold text-lg text-text-dark mb-2">WhatsApp Marketing</h3>
+         <p class="font-merriweather text-text-gray text-sm mb-2">Akses Pendaftaran Utama via WA</p>
+         <p id="marketing-phone-display" class="font-merriweather text-text-gray mb-2 text-sm font-semibold">62895370201117</p><a id="marketing-link" href="https://wa.me/62895370201117" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-green-500 hover:text-green-600 font-medium"> <span>Chat Marketing</span> <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i> </a>
+        </div>
+       </div>
+       <div class="bg-gray-50 rounded-2xl p-6 flex items-start space-x-4 card-hover">
+        <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-7 h-7 text-white"></i>
+        </div>
+        <div>
+         <h3 class="font-bold text-lg text-text-dark mb-2">Email</h3>
+         <p class="font-merriweather text-text-gray mb-2">bimbel.hafshoh@gmail.com</p><a href="mailto:bimbel.hafshoh@gmail.com" class="inline-flex items-center text-blue-500 hover:text-blue-600 font-medium"> <span>Kirim Email</span> <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i> </a>
+        </div>
+       </div>
+      </div><!-- Map Embed -->
+      <div class="bg-gray-100 rounded-3xl overflow-hidden h-96 lg:h-auto relative"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.7787066024!2d108.2109!3d-7.3262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f573af8d8b5a7%3A0x5e6c8b7e1b9c8d0a!2sJl.%20Cilembang%20No.68%2C%20Tasikmalaya!5e0!3m2!1sen!2sid!4v1699999999999!5m2!1sen!2sid" class="w-full h-full" style="border:0; min-height: 400px;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"> </iframe>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="py-16 md:py-24 bg-gradient-to-r from-primary to-primary-dark relative overflow-hidden">
+    <div class="absolute inset-0 pattern-islamic opacity-10"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+     <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">Siap Bergabung dengan Hafshoh?</h2>
+     <p class="font-merriweather text-white/90 text-lg md:text-xl mb-8 max-w-2xl mx-auto">Daftarkan diri Anda sekarang dan mulai perjalanan belajar bersama tutor-tutor berkualitas kami</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="https://s.id/daftarhafshoh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:-translate-y-1"> <i data-lucide="user-plus" class="w-5 h-5 mr-2"></i> Daftar Sekarang </a> <a href="https://wa.me/6285155445138" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-full font-bold text-lg transition-all"> <i data-lucide="phone" class="w-5 h-5 mr-2"></i> Hubungi Admin </a>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-text-dark text-white py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12"><!-- Brand -->
+      <div class="lg:col-span-2">
+       <div class="flex items-center space-x-3 mb-4"><img src="https://iili.io/B2wCnBS.md.png" alt="Hafshoh Logo" class="w-12 h-12 object-contain" loading="lazy" onerror="this.style.display='none'">
+        <div>
+         <h3 class="font-bold text-lg">Hafshoh</h3>
+         <p class="text-sm text-primary">Private Learning</p>
+        </div>
+       </div>
+       <p class="font-merriweather text-gray-400 mb-4 max-w-md">Bimbingan belajar Islami dengan fleksibilitas tinggi. Pilih mata pelajaran, jadwal, dan tutor sesuai kebutuhan Anda dengan biaya terjangkau.</p>
+       <p class="text-gray-400 italic font-merriweather">"Bersama Hafshoh, mencapai prestasi dengan nilai islami."</p>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="font-bold text-lg mb-4">Link Cepat</h4>
+       <ul class="space-y-3">
+        <li><a href="#beranda" class="text-gray-400 hover:text-primary transition-colors">Beranda</a></li>
+        <li><a href="#tentang" class="text-gray-400 hover:text-primary transition-colors">Tentang Kami</a></li>
+        <li><a href="#program" class="text-gray-400 hover:text-primary transition-colors">Program</a></li>
+        <li><a href="#fasilitas" class="text-gray-400 hover:text-primary transition-colors">Fasilitas</a></li>
+        <li><a href="#kontak" class="text-gray-400 hover:text-primary transition-colors">Kontak</a></li>
+       </ul>
+      </div><!-- Contact Info -->
+      <div>
+       <h4 class="font-bold text-lg mb-4">Kontak</h4>
+       <ul class="space-y-3">
+        <li class="flex items-center space-x-3"><i data-lucide="phone" class="w-5 h-5 text-primary"></i> <span class="text-gray-400">085155445138</span></li>
+        <li class="flex items-center space-x-3"><i data-lucide="mail" class="w-5 h-5 text-primary"></i> <span class="text-gray-400 text-sm">bimbel.hafshoh@gmail.com</span></li>
+        <li class="flex items-start space-x-3"><i data-lucide="map-pin" class="w-5 h-5 text-primary flex-shrink-0 mt-1"></i> <span class="text-gray-400 text-sm">Jl. Cilembang No.68, Tasikmalaya</span></li>
+       </ul>
+      </div>
+     </div><!-- Bottom Footer -->
+     <div class="pt-8 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center">
+      <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Hafshoh Private Learning. All rights reserved.</p>
+      <div class="flex space-x-4"><a href="https://wa.me/6285155445138" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-700 hover:bg-primary rounded-full flex items-center justify-center transition-colors"> <i data-lucide="message-circle" class="w-5 h-5"></i> </a> <a href="mailto:bimbel.hafshoh@gmail.com" class="w-10 h-10 bg-gray-700 hover:bg-primary rounded-full flex items-center justify-center transition-colors"> <i data-lucide="mail" class="w-5 h-5"></i> </a> <a href="https://maps.app.goo.gl/vBjYkd72jXvFQG3T8" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-700 hover:bg-primary rounded-full flex items-center justify-center transition-colors"> <i data-lucide="map-pin" class="w-5 h-5"></i> </a>
+      </div>
+     </div>
+    </div>
+   </footer><!-- Floating WhatsApp Button --> <a href="https://wa.me/6285155445138" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 group"> <i data-lucide="message-circle" class="w-7 h-7 text-white"></i> <span class="absolute right-full mr-3 bg-white text-gray-800 px-3 py-2 rounded-lg shadow-lg text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"> Chat via WhatsApp </span> </a>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'Hafshoh',
+      hero_subtitle: 'Bimbingan Belajar Islami dengan fleksibilitas tinggi. Pilih mata pelajaran, jadwal, dan tutor sesuai kebutuhan Anda.',
+      students_count: '300+',
+      tutors_count: '50+',
+      marketing_phone: '62895370201117',
+      primary_color: '#41B3D9',
+      secondary_color: '#E8F6FA',
+      text_color: '#1a1a2e',
+      background_color: '#ffffff',
+      accent_color: '#2A9BC1'
+    };
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      mobileMenu.classList.toggle('hidden', !isMenuOpen);
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        isMenuOpen = false;
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-md');
+      } else {
+        navbar.classList.remove('shadow-md');
+      }
+    });
+
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero title
+          const heroTitleEl = document.getElementById('hero-title-text');
+          if (heroTitleEl) {
+            heroTitleEl.textContent = config.hero_title || defaultConfig.hero_title;
+          }
+
+          // Update hero subtitle
+          const heroSubtitleEl = document.getElementById('hero-subtitle');
+          if (heroSubtitleEl) {
+            heroSubtitleEl.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+          }
+
+          // Update students count
+          const studentsCountEl = document.getElementById('students-count');
+          if (studentsCountEl) {
+            studentsCountEl.textContent = config.students_count || defaultConfig.students_count;
+          }
+
+          // Update tutors count
+          const tutorsCountEl = document.getElementById('tutors-count');
+          if (tutorsCountEl) {
+            tutorsCountEl.textContent = config.tutors_count || defaultConfig.tutors_count;
+          }
+
+          // Update marketing phone
+          const marketingLinkEl = document.getElementById('marketing-link');
+          const marketingPhoneDisplayEl = document.getElementById('marketing-phone-display');
+          if (marketingLinkEl && marketingPhoneDisplayEl) {
+            const phone = config.marketing_phone || defaultConfig.marketing_phone;
+            marketingPhoneDisplayEl.textContent = phone;
+            // Convert phone number to WhatsApp format
+            const phoneNum = phone.replace(/\D/g, '');
+            marketingLinkEl.href = `https://wa.me/${phoneNum}`;
+          }
+
+          // Update primary color
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          document.documentElement.style.setProperty('--primary-color', primaryColor);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || 'Montserrat',
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || 16,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['students_count', config.students_count || defaultConfig.students_count],
+          ['tutors_count', config.tutors_count || defaultConfig.tutors_count],
+          ['marketing_phone', config.marketing_phone || defaultConfig.marketing_phone]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e4e4b09d145244a',t:'MTc3NDk0ODk4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
